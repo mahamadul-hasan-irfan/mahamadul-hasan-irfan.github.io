@@ -2,8 +2,6 @@ var $=function(s){return Array.prototype.slice.call(document.querySelectorAll(s)
 try{var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}})},{threshold:.1});$(".rv").forEach(function(el){io.observe(el)})}catch(e){$(".rv").forEach(function(el){el.classList.add("on")})}
 var r=document.getElementById("rot");
 if(r){var w=["Traffic","Water","the Environment","Sustainable Cities"],i=0;setInterval(function(){r.style.opacity=0;setTimeout(function(){i=(i+1)%w.length;r.textContent=w[i];r.style.opacity=1},400)},2600)}
-var f=document.getElementById("f");
-if(f)f.onsubmit=function(e){e.preventDefault();var n=document.getElementById("n").value,m=document.getElementById("m").value;location.href="mailto:irfan_59240100017@nub.ac.bd?subject="+encodeURIComponent("Message from "+n)+"&body="+encodeURIComponent(m+"\n\n— "+n)};
 var lb=document.createElement("div");lb.id="lb";lb.innerHTML='<button id="lx" aria-label="Close">×</button><button id="lp" aria-label="Previous">‹</button><img alt=""><button id="ln" aria-label="Next">›</button>';document.body.appendChild(lb);
 var cur=[],ci=0,li=lb.querySelector("img");
 function show(){li.src=cur[ci].href;li.alt=cur[ci].getAttribute("data-alt")||""}
